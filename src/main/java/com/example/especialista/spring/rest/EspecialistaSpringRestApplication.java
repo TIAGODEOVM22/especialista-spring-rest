@@ -1,6 +1,5 @@
 package com.example.especialista.spring.rest;
 
-import com.example.especialista.spring.rest.domain.model.Usuario;
 import com.example.especialista.spring.rest.infrastructure.repository.CustomJpaRepositoryImpl;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
@@ -16,8 +15,5 @@ public class EspecialistaSpringRestApplication {
 		TimeZone.setDefault(TimeZone.getTimeZone("UTC"));
 		SpringApplication.run(EspecialistaSpringRestApplication.class, args);
 	}
-
-
-
 
 }
