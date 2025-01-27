@@ -2,6 +2,7 @@ package com.example.especialista.spring.rest.api.controller;
 
 import com.example.especialista.spring.rest.assembler.RestauranteInputDisAssembler;
 import com.example.especialista.spring.rest.assembler.RestauranteModelAssembler;
+import com.example.especialista.spring.rest.domain.exception.CidadeNaoEncontradaException;
 import com.example.especialista.spring.rest.domain.exception.CozinhaNaoEncontradaException;
 import com.example.especialista.spring.rest.domain.exception.NegocioException;
 import com.example.especialista.spring.rest.domain.model.Cozinha;
@@ -51,26 +52,24 @@ public class RestauranteController {
     @ResponseStatus(HttpStatus.CREATED)
     public RestauranteModel adicionar(@RequestBody @Valid RestauranteInput restauranteInput) {
         try {
-            Restaurante restaurante = restauranteInputDisAssembler.toDomainObject(restauranteInput); //transforma de dto para domain
+            Restaurante restaurante = restauranteInputDisAssembler.toDomainObject(restauranteInput);
 
-            return restauranteModelAssembler.toModel(cadastroRestaurante.salvar(restaurante)) ; //transforma de domain para dto e salva
-        } catch (CozinhaNaoEncontradaException e) {
+            return restauranteModelAssembler.toModel(cadastroRestaurante.salvar(restaurante));
+        } catch (CozinhaNaoEncontradaException | CidadeNaoEncontradaException e) {
             throw new NegocioException(e.getMessage());
         }
     }
 
     @PutMapping("/{restauranteId}")
     public RestauranteModel atualizar(@PathVariable Long restauranteId,
-                                 @RequestBody @Valid RestauranteInput restauranteInput) {
+                                      @RequestBody @Valid RestauranteInput restauranteInput) {
         try {
             Restaurante restauranteAtual = cadastroRestaurante.buscarOuFalhar(restauranteId);
+
             restauranteInputDisAssembler.copyToDomainObject(restauranteInput, restauranteAtual);
 
-//            BeanUtils.copyProperties(restaurante, restauranteAtual,
-//                    "id", "formasPagamento", "endereco", "dataCadastro", "produtos");
-
             return restauranteModelAssembler.toModel(cadastroRestaurante.salvar(restauranteAtual));
-        } catch (CozinhaNaoEncontradaException e) {
+        } catch (CozinhaNaoEncontradaException | CidadeNaoEncontradaException e) {
             throw new NegocioException(e.getMessage());
         }
     }

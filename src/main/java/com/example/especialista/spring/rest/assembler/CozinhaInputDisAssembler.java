@@ -13,13 +13,11 @@ public class CozinhaInputDisAssembler {
     private ModelMapper modelMapper;
 
     public Cozinha toDomainObject(CozinhaInput cozinhaInput) {
-
         return modelMapper.map(cozinhaInput, Cozinha.class);
     }
 
     /*Ajuda a mapear de forma inteligente sem ter que expecificar as propriedades*/
     public void copyToDomainObject(CozinhaInput cozinhaInput, Cozinha cozinha) {
-
         modelMapper.map(cozinhaInput, cozinha);
     }
 }

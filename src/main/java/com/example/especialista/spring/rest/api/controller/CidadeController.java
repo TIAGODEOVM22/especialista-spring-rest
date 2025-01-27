@@ -34,14 +34,17 @@ public class CidadeController {
 
     @GetMapping("/{cidadeId}")
     public CidadeModel buscar(@PathVariable Long cidadeId) {
+        Cidade cidade = cadastroCidade.buscarOuFalhar(cidadeId);
 
-        return cidadeModelAssembler.toModel(cadastroCidade.buscarOuFalhar(cidadeId));
+        return cidadeModelAssembler.toModel(cidade);
     }
 
     @GetMapping
     public List<CidadeModel> listar() {
+        List<Cidade> todasCidades = cidadeRepository.findAll();
 
-        return cidadeModelAssembler.toColletionModel( cidadeRepository.findAll());
+        return cidadeModelAssembler.toColletionModel(todasCidades);
+
     }
 
     @PostMapping

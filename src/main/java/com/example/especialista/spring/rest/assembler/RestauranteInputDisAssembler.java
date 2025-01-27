@@ -1,5 +1,6 @@
 package com.example.especialista.spring.rest.assembler;
 
+import com.example.especialista.spring.rest.domain.model.Cidade;
 import com.example.especialista.spring.rest.domain.model.Cozinha;
 import com.example.especialista.spring.rest.domain.model.Restaurante;
 import com.example.especialista.spring.rest.domain.model.input.RestauranteInput;
@@ -20,20 +21,16 @@ public class RestauranteInputDisAssembler {
 
     /*Ajuda a mapear de forma inteligente sem ter que expecificar as propriedades*/
     public void copyToDomainObject(RestauranteInput restauranteInput, Restaurante restaurante) {
-        /*para evitar HibernetException*/
+        // Para evitar org.hibernate.HibernateException: identifier of an instance of
+        // com.algaworks.algafood.domain.model.Cozinha was altered from 1 to 2
         restaurante.setCozinha(new Cozinha());
+
+        if (restaurante.getEndereco() != null) {
+            restaurante.getEndereco().setCidade(new Cidade());
+        }
+
         modelMapper.map(restauranteInput, restaurante);
     }
 
 }
-
-//        Cozinha cozinha = new Cozinha();
-//        cozinha.setId(restauranteInput.getCozinha().getId());
-//
-//        Restaurante restaurante = new Restaurante();
-//        restaurante.setNome(restauranteInput.getNome());
-//        restaurante.setTaxaFrete(restauranteInput.getTaxaFrete());
-//        restaurante.setCozinha(cozinha);
-//        return restaurante;
-
 

@@ -3,12 +3,10 @@ package com.example.especialista.spring.rest.domain.model.input;
 import lombok.Getter;
 import lombok.Setter;
 
-import javax.persistence.Column;
 import javax.validation.Valid;
 import javax.validation.constraints.NotBlank;
 import javax.validation.constraints.NotNull;
 import javax.validation.constraints.PositiveOrZero;
-import javax.validation.constraints.Size;
 import java.math.BigDecimal;
 
 @Getter
@@ -24,5 +22,9 @@ public class RestauranteInput {
 
     @Valid
     @NotNull
-    private CozinhaInput cozinha;
+    private CozinhaIdInput cozinha;
+
+    @Valid
+    @NotNull
+    private EnderecoInput endereco;
 }

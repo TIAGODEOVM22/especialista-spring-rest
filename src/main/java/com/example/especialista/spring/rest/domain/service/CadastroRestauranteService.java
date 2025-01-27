@@ -2,6 +2,7 @@ package com.example.especialista.spring.rest.domain.service;
 
 import com.example.especialista.spring.rest.domain.exception.EntidadeNaoEncontradaException;
 import com.example.especialista.spring.rest.domain.exception.RestauranteNaoEncontradoException;
+import com.example.especialista.spring.rest.domain.model.Cidade;
 import com.example.especialista.spring.rest.domain.model.Cozinha;
 import com.example.especialista.spring.rest.domain.model.Restaurante;
 import com.example.especialista.spring.rest.domain.repository.CozinhaRepository;
@@ -20,14 +21,19 @@ public class CadastroRestauranteService {
     private RestauranteRepository restauranteRepository;
     @Autowired
     private CadastroCozinhaService cadastroCozinha;
+    @Autowired
+    private CadastroCidadeService cadastroCidade;
 
     @Transactional
     public Restaurante salvar(Restaurante restaurante) {
         Long cozinhaId = restaurante.getCozinha().getId();
+        Long cidadeId = restaurante.getEndereco().getCidade().getId();
 
         Cozinha cozinha = cadastroCozinha.buscarOuFalhar(cozinhaId);
+        Cidade cidade = cadastroCidade.buscarOuFalhar(cidadeId);
 
         restaurante.setCozinha(cozinha);
+        restaurante.getEndereco().setCidade(cidade);
 
         return restauranteRepository.save(restaurante);
     }

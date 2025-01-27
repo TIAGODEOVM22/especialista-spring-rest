@@ -1,6 +1,6 @@
 package com.example.especialista.spring.rest.domain.model;
 
-import com.example.especialista.spring.rest.Groups;
+import com.example.especialista.spring.rest.validation.Groups;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import lombok.Data;
 import lombok.EqualsAndHashCode;

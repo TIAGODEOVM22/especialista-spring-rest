@@ -1,9 +1,8 @@
 package com.example.especialista.spring.rest.domain.model;
 
-import com.example.especialista.spring.rest.Groups;
+import com.example.especialista.spring.rest.validation.Groups;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
-import lombok.Getter;
 
 import javax.persistence.*;
 import javax.validation.constraints.NotBlank;

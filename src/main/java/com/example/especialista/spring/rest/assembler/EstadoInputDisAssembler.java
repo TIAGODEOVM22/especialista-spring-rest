@@ -13,6 +13,7 @@ public class EstadoInputDisAssembler {
     private ModelMapper modelMapper;
 
     public Estado toDomainObject(EstadoInput estadoInput) {
+
         return modelMapper.map(estadoInput, Estado.class);
     }
 

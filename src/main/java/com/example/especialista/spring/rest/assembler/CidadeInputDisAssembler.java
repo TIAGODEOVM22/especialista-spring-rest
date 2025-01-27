@@ -20,6 +20,7 @@ public class CidadeInputDisAssembler {
     public void copyToDomainObject(CidadeInput cidadeInput, Cidade cidade){
         // Para evitar org.hibernate.HibernateException: identifier of an instance of
         cidade.setEstado(new Estado());
+
        modelMapper.map(cidadeInput, cidade);
     }
 
