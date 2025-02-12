@@ -4,6 +4,7 @@ import com.example.especialista.spring.rest.domain.model.Grupo;
 import com.example.especialista.spring.rest.domain.model.dto.GrupoModel;
 import com.example.especialista.spring.rest.domain.model.input.GrupoInput;
 import org.modelmapper.ModelMapper;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 import java.util.List;
@@ -11,6 +12,7 @@ import java.util.List;
 @Component
 public class GrupoAssembler {
 
+    @Autowired
     private ModelMapper modelMapper;
 
     public GrupoModel toModel(Grupo grupo) {
