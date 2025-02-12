@@ -1,0 +1,13 @@
+package com.example.especialista.spring.rest.domain.model.input;
+
+import lombok.Getter;
+import lombok.Setter;
+
+@Getter
+@Setter
+public class UsuarioInput {
+
+    private String nome;
+    private String email;
+
+}
