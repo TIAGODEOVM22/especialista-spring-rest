@@ -7,14 +7,29 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import javax.persistence.EntityManager;
+import java.util.Optional;
+
 @Service
 public class CadastroUsuarioService {
 
     @Autowired
     private UsuarioRepository usuarioRepository;
 
+//    @Autowired
+//    private EntityManager entityManager;
+
     @Transactional
     public Usuario salvar(Usuario usuario) {
+//        entityManager.detach(usuario);
+
+        usuarioRepository.detach(usuario);
+
+        Optional<Usuario> usuarioExistente = usuarioRepository.findByEmail(usuario.getEmail());
+
+        if (usuarioExistente.isPresent() && !usuarioExistente.get().equals(usuario)) {
+            throw new NegocioException(
+                    String.format("Já existe um usuário cadastrado com este e-mail: %s", usuario.getEmail()));}
         return usuarioRepository.save(usuario);
     }
 

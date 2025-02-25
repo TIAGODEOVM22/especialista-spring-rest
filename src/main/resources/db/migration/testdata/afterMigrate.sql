@@ -51,6 +51,12 @@ insert into forma_pagamento (id, descricao) values (1, 'Cartão de crédito');
 insert into forma_pagamento (id, descricao) values (2, 'Cartão de débito');
 insert into forma_pagamento (id, descricao) values (3, 'Dinheiro');
 
+insert into usuario (id, nome, email, senha, data_cadastro) values
+(1, 'João da Silva', 'joao@especialistarest.com', '123', utc_timestamp),
+(2, 'Maria dos Santos', 'maria_vnd@especialistarest.com', '123', utc_timestamp),
+(3, 'José Souza', 'jose-aux@especialistarest.com', '123', utc_timestamp),
+(4, 'Ana Julia Martins', 'anajulia.cad@especialistarest.com', '123', utc_timestamp);
+
 insert into grupo (nome) values ('Gerente'), ('Vendedor'), ('Secretária'), ('Cadastrador');
 
 insert into permissao (id, nome, descricao) values (1, 'CONSULTAR_COZINHAS', 'Permite consultar cozinhas');
