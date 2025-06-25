@@ -4,6 +4,7 @@ import com.example.especialista.spring.rest.domain.exception.EntidadeNaoEncontra
 import com.example.especialista.spring.rest.domain.exception.RestauranteNaoEncontradoException;
 import com.example.especialista.spring.rest.domain.model.Cidade;
 import com.example.especialista.spring.rest.domain.model.Cozinha;
+import com.example.especialista.spring.rest.domain.model.FormaPagamento;
 import com.example.especialista.spring.rest.domain.model.Restaurante;
 import com.example.especialista.spring.rest.domain.repository.CozinhaRepository;
 import com.example.especialista.spring.rest.domain.repository.RestauranteRepository;
@@ -23,6 +24,9 @@ public class CadastroRestauranteService {
     private CadastroCozinhaService cadastroCozinha;
     @Autowired
     private CadastroCidadeService cadastroCidade;
+
+    @Autowired
+    private CadastroFormaPagamento cadastroFormaPagamento;
 
     @Transactional
     public Restaurante salvar(Restaurante restaurante) {
@@ -56,6 +60,20 @@ public class CadastroRestauranteService {
         Restaurante restauranteAtual = buscarOuFalhar(restauranteId);
 
         restauranteAtual.inativar();
+    }
+
+    @Transactional
+    public void desassociarFormaPagamento(Long restauranteId, Long formaPagamentoId) {
+        Restaurante restaurante = buscarOuFalhar(restauranteId);
+        FormaPagamento formaPagamento = cadastroFormaPagamento.buscarOuFalhar(formaPagamentoId);
+        restaurante.removerFormaPagamento(formaPagamento);
+    }
+
+    @Transactional
+    public void associarFormaPagamento(Long restauranteId, Long formaPagamentoId) {
+        Restaurante restaurante = buscarOuFalhar(restauranteId);
+        FormaPagamento formaPagamento = cadastroFormaPagamento.buscarOuFalhar(formaPagamentoId);
+        restaurante.adicionarFormaPagamento(formaPagamento);
     }
 
 }
